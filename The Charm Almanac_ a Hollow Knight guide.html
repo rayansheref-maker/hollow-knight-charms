@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Charm Almanac: a Hollow Knight guide</title>
+<meta name="claude:search" content="A fan guide that explains the charms in Hollow Knight. Browse and filter charms by category, read what each does and its notch cost, and plan a loadout with an 11-notch budget that warns about overcharming. Resembles a wiki charm list or build planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f1;--surf:#fff;--ink:#16202a;--mute:#566572;--line:#c9d2d8;--soul:#1d6f8a;--warn:#a8321f;--notch:#1d6f8a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1117;--surf:#131c25;--ink:#e6e9e4;--mute:#93a3ae;--line:#26343f;--soul:#9fd8ea;--warn:#ff8a6b;--notch:#bfe6f2}}
+:root[data-theme="dark"]{--bg:#0b1117;--surf:#131c25;--ink:#e6e9e4;--mute:#93a3ae;--line:#26343f;--soul:#9fd8ea;--warn:#ff8a6b;--notch:#bfe6f2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+h1{font:700 clamp(40px,8vw,84px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 16px;letter-spacing:.01em}
+.lede{max-width:60ch;color:var(--mute);font-size:19px;margin:0}
+h2{font:700 30px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
+.basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:36px 0;border-bottom:1px solid var(--line)}
+.basics p{margin:0;color:var(--mute);font-size:16px}
+.basics strong{display:block;color:var(--ink);font:700 21px "Cormorant Garamond",serif;margin-bottom:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.tools input{flex:1 1 200px;padding:10px 14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;border-radius:3px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.chip{padding:8px 14px;border:1px solid var(--line);background:var(--surf);border-radius:3px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--soul);outline-offset:2px}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:32px;padding:32px 0 64px;align-items:start}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+.list{display:grid;gap:10px}
+.charm{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 16px;border:1px solid var(--line);background:var(--surf);border-radius:3px;text-align:left;width:100%}
+.charm[aria-pressed="true"]{border-color:var(--soul);box-shadow:inset 3px 0 0 var(--soul)}
+.charm b{font:700 21px "Cormorant Garamond",serif}
+.charm span{grid-column:1;color:var(--mute);font-size:15px}
+.notches{grid-row:1/3;grid-column:2;display:flex;gap:4px;align-items:center}
+.n{width:12px;height:12px;border-radius:50%;background:var(--notch)}
+.zero{font-size:13px;color:var(--mute)}
+aside{position:sticky;top:16px;border:1px solid var(--line);background:var(--surf);padding:18px;border-radius:3px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.s{width:18px;height:18px;border-radius:50%;border:2px solid var(--notch)}
+.s.f{background:var(--notch)}.s.o{background:var(--warn);border-color:var(--warn)}
+.meter{font:700 28px "Cormorant Garamond",serif}
+.alert{color:var(--warn);font-size:15px;margin:8px 0}
+.eq{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.eq li{padding:4px 0;border-top:1px solid var(--line)}
+.reset{margin-top:12px;padding:6px 12px;border:1px solid var(--line);background:none;border-radius:3px}
+footer{padding:24px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+:root:root:root{--bg:#07090d;--surf:#0e141b;--ink:#e9e6da;--mute:#8d9ba5;--line:#233039;--soul:#bfeaf5;--warn:#ff7d5c;--notch:#d8f3fa;color-scheme:dark}
+body{background:radial-gradient(ellipse 90% 60% at 50% -10%,#18313d 0%,transparent 70%),radial-gradient(ellipse at 50% 120%,#0e1a22 0%,transparent 60%),var(--bg);background-attachment:fixed;letter-spacing:.01em}
+header{text-align:center;padding:56px 0 44px;border-bottom:0;position:relative}
+header .lede{margin:0 auto}
+header::after,.basics::after{content:"";display:block;height:1px;margin-top:40px;background:linear-gradient(90deg,transparent,var(--soul),transparent);opacity:.5}
+h1{text-shadow:0 0 28px rgba(191,234,245,.45);font-weight:500;letter-spacing:.06em}
+.mask{width:78px;height:auto;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 14px rgba(191,234,245,.5))}
+.basics{border-bottom:0;text-align:center;position:relative}
+.basics::after{position:absolute;left:0;right:0;bottom:0;margin:0}
+.basics strong{color:var(--soul)}
+h2{font-weight:500;letter-spacing:.04em}
+.tools input,.chip,.reset{border-radius:999px;background:rgba(14,20,27,.8)}
+.chip[aria-pressed="true"]{background:var(--soul);color:#07090d;border-color:var(--soul);box-shadow:0 0 14px rgba(191,234,245,.4)}
+.charm{position:relative;padding:16px 18px 16px 76px;border-radius:14px;background:linear-gradient(135deg,rgba(18,27,36,.95),rgba(10,15,21,.95));transition:border-color .2s,box-shadow .2s,transform .2s}
+.charm:hover{border-color:#4b6877}
+.charm::before{content:"";position:absolute;left:16px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:2px solid var(--hue,#9fd8ea);background:radial-gradient(circle at 35% 30%,var(--hue,#9fd8ea),transparent 65%),#0a0f15;box-shadow:0 0 14px var(--hue,#9fd8ea),inset 0 0 0 4px #0a0f15,inset 0 0 0 5px var(--hue,#9fd8ea);opacity:.85}
+.charm[aria-pressed="true"]{border-color:var(--soul);box-shadow:0 0 22px rgba(191,234,245,.25),inset 0 0 0 1px rgba(191,234,245,.3)}
+.charm[aria-pressed="true"]::before{opacity:1;box-shadow:0 0 26px var(--hue,#9fd8ea),inset 0 0 0 4px #0a0f15,inset 0 0 0 5px var(--hue,#9fd8ea)}
+.charm[data-cat="Combat"]{--hue:#e8d9a0}.charm[data-cat="Soul"]{--hue:#bfeaf5}.charm[data-cat="Survival"]{--hue:#f19a86}.charm[data-cat="Movement"]{--hue:#a8e3b4}.charm[data-cat="Companion"]{--hue:#d6b0f0}.charm[data-cat="Utility"]{--hue:#9fb8f0}.charm[data-cat="Special"]{--hue:#ffffff}
+.n{box-shadow:0 0 8px var(--notch)}
+aside{border-radius:14px;background:linear-gradient(160deg,#101a23,#0a0f15);box-shadow:0 0 40px rgba(0,0,0,.5)}
+.s{box-shadow:0 0 8px rgba(216,243,250,.35)}.s.o{box-shadow:0 0 10px var(--warn)}
+.meter{text-shadow:0 0 14px rgba(191,234,245,.5)}
+footer{text-align:center}
+@media(prefers-reduced-motion:reduce){.charm{transition:none}}
+.charm::before{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.1),transparent 70%),#0a0f15}
+.ic{position:absolute;left:16px;top:50%;width:44px;height:44px;margin-top:-22px;padding:11px;fill:none;stroke:var(--hue,#9fd8ea);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 0 4px var(--hue,#9fd8ea))}
+.how{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:rgba(14,20,27,.6)}
+.how summary{cursor:pointer;padding:14px 18px;color:var(--soul);font-weight:600}
+.how .basics{padding:8px 18px 28px}.how .basics::after{display:none}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:rgba(14,20,27,.7)}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soul);color:#07090d;font-size:14px}
+.tools{position:sticky;top:0;z-index:4;margin:16px -20px 0;padding:12px 20px;background:rgba(7,9,13,.92);backdrop-filter:blur(8px);flex-direction:column;flex-wrap:nowrap}
+.tools input{flex:none;font-size:17px;padding:13px 18px;border-radius:999px;width:100%}
+#cats{overflow-x:auto;flex-wrap:nowrap!important;padding-bottom:4px}
+.chip{white-space:nowrap;padding:10px 16px;min-height:44px}
+.charm{cursor:pointer}
+.charm span{grid-column:1/-1}
+.notches{grid-row:1}
+.act{grid-column:1/-1;font-style:normal;font-size:14px;font-weight:600;color:var(--hue,var(--soul));margin-top:4px}
+.charm[aria-pressed="true"] .act{color:var(--soul)}
+.eq li{display:flex;justify-content:space-between;align-items:center}
+.rm{background:none;border:1px solid var(--line);border-radius:50%;width:28px;height:28px;color:var(--mute)}
+@media(max-width:800px){
+.layout{padding-bottom:130px}
+aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:6;border-radius:16px 16px 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.7)}
+aside h2,.eq,.reset{display:none}
+aside label{display:inline;margin-right:8px}
+aside select{display:inline-block!important;margin:0 0 4px!important}
+.slots{margin:6px 0}
+.meter{font-size:22px}
+}
+:root:root:root{--bg:#0a0b10;--surf:rgba(255,255,255,.04);--ink:#f4f4f6;--mute:#9a9fae;--line:rgba(255,255,255,.09);--soul:#7dd3fc;--notch:#7dd3fc;--warn:#fb7185;--r:18px}
+body{font:16px/1.55 Inter,system-ui,sans-serif;letter-spacing:0;background:radial-gradient(600px 400px at 85% -5%,rgba(139,92,246,.2),transparent 70%),radial-gradient(600px 420px at 5% 0%,rgba(56,189,248,.16),transparent 70%),var(--bg);background-attachment:fixed}
+.wrap{max-width:1180px}
+h1,h2,.charm b,.meter,.basics strong{font-family:"Space Grotesk",Inter,sans-serif;text-shadow:none;letter-spacing:-.02em}
+header{text-align:left;padding:48px 0 28px}
+header::after{display:none}
+header .lede{margin:0;font-size:18px}
+.mask{margin:0 0 18px;width:52px;filter:none}
+h1{font-weight:700;font-size:clamp(38px,6vw,64px);background:linear-gradient(90deg,#fff,#7dd3fc 60%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-weight:600;font-size:26px}
+.how{background:var(--surf);border-radius:var(--r)}
+.basics{text-align:left}.basics strong{color:var(--ink);font-size:17px}
+.steps li{background:var(--surf);border-color:var(--line)}
+.steps b{background:linear-gradient(135deg,#7dd3fc,#c4b5fd)}
+.tools{background:rgba(10,11,16,.82)}
+.tools input{background:rgba(255,255,255,.06);border:1px solid transparent;border-radius:14px}
+.tools input:focus{border-color:var(--soul)}
+.chip{background:rgba(255,255,255,.06);border:0;border-radius:999px;color:var(--mute);font-weight:500}
+.chip[aria-pressed="true"]{background:#fff;color:#0a0b10;box-shadow:none}
+.layout{gap:28px}
+.list{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.charm{padding:16px 16px 14px 80px;min-height:116px;border-radius:var(--r);background:var(--surf);border:1px solid var(--line);align-content:start}
+.charm:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.charm::before{left:16px;top:16px;margin:0;width:48px;height:48px;border-radius:14px;border:0;background:color-mix(in srgb,var(--hue,#7dd3fc) 16%,transparent);box-shadow:none;opacity:1}
+.charm[aria-pressed="true"]::before{box-shadow:none;background:color-mix(in srgb,var(--hue,#7dd3fc) 28%,transparent)}
+.ic{left:16px;top:16px;margin:0;filter:none;stroke-width:1.7}
+.charm b{font-size:18px;font-weight:600}
+.charm span{font-size:14px;line-height:1.45}
+.charm[aria-pressed="true"]{border-color:var(--soul);background:rgba(125,211,252,.08);box-shadow:0 0 0 1px var(--soul)}
+.n{width:9px;height:9px;box-shadow:none;background:var(--soul)}
+.act{font-size:13px;font-weight:500;padding-top:6px}
+aside{border-radius:var(--r);background:rgba(255,255,255,.05);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.meter{font-size:30px;text-shadow:none}
+.s{box-shadow:none;width:16px;height:16px;border-radius:5px;border-width:2px}
+.s.f{background:var(--soul)}.s.o{box-shadow:none}
+.reset{border-radius:12px;background:rgba(255,255,255,.06);border:0;padding:9px 14px}
+.rm{border:0;background:rgba(255,255,255,.08)}
+.eq li{border-color:var(--line)}
+@media(max-width:800px){aside{background:rgba(16,18,26,.94);border-radius:20px 20px 0 0}.tools{margin:12px -20px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<svg class="mask" viewBox="0 0 100 120" aria-hidden="true"><path d="M30 6 L38 38 M70 6 L62 38" stroke="#e9e6da" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M50 24 C22 24 14 52 18 78 C22 100 36 114 50 114 C64 114 78 100 82 78 C86 52 78 24 50 24 Z" fill="#e9e6da"/><path d="M26 62 C30 54 42 56 44 70 C44 82 34 88 28 80 C24 74 24 68 26 62 Z M74 62 C70 54 58 56 56 70 C56 82 66 88 72 80 C76 74 76 68 74 62 Z" fill="#07090d"/></svg>
+<h1>The Charm Almanac</h1>
+<p class="lede">Charms are the equippable talismans of Hallownest. Each one bends the rules of combat, survival or exploration, and you only have so many notches to spend. This guide explains the common ones and lets you plan a loadout.</p>
+</div></header>
+<div class="wrap">
+<details class="how"><summary>New here? What are charms and notches?</summary>
+<section class="basics" aria-label="How charms work">
+<p><strong>Notches are your budget</strong>You start with 3 notches and can reach 11 by buying Charm Notches from shops and finding them in the world.</p>
+<p><strong>Every charm has a cost</strong>Costs run from 1 to 5 notches. Some strong charms cost nothing but a lot of space.</p>
+<p><strong>Overcharming is risky</strong>Equip past your limit at a bench and you can, but you will take double damage until you unequip.</p>
+<p><strong>Rest to swap</strong>You can only change charms while sitting on a bench, so plan for the area ahead.</p>
+</section></details>
+
+<section aria-label="Charm list and loadout planner" style="padding-top:36px">
+<h2>Plan your charms</h2>
+<ol class="steps"><li><b>1</b>Choose how many notches you have</li><li><b>2</b>Tap a charm to equip it</li><li><b>3</b>Keep the meter in the green</li></ol>
+<div class="tools">
+<input id="q" type="search" placeholder="Search charms" aria-label="Search charms">
+<div id="cats" role="group" aria-label="Filter by category"></div>
+</div>
+<div class="layout">
+<div class="list" id="list"></div>
+<aside aria-live="polite">
+<h2 style="font-size:24px">Your loadout</h2>
+<label for="max" style="font-size:15px;color:var(--mute)">How many notches do you have?</label>
+<select id="max" style="display:block;margin:4px 0 8px;padding:6px;font:inherit;background:var(--surf);color:var(--ink);border:1px solid var(--line)"></select>
+<div class="meter" id="meter"></div>
+<div class="slots" id="slots"></div>
+<div class="alert" id="alert"></div>
+<ul class="eq" id="eq"></ul>
+<button class="reset" id="reset">Clear loadout</button>
+</aside>
+</div>
+</section>
+<footer>An unofficial fan guide. Hollow Knight belongs to Team Cherry. Costs and effects are summarized from the base game and may differ slightly with updates.</footer>
+</div>
+<script>
+const C=[
+["Wayward Compass",1,"Utility","Shows your position on the map at all times."],
+["Gathering Swarm",1,"Utility","Swarm of small bugs automatically collects loose Geo."],
+["Fragile Greed",2,"Utility","Enemies drop more Geo. Breaks when you die, and can be repaired."],
+["Dream Wielder",1,"Utility","Charge the Dream Nail faster and gain more Soul from using it."],
+["Nailmaster's Glory",1,"Combat","Charge nail arts faster and perform them sooner."],
+["Longnail",2,"Combat","Increases the reach of your nail."],
+["Mark of Pride",3,"Combat","Greatly increases nail reach. Stacks with Longnail."],
+["Quick Slash",3,"Combat","Swing your nail much faster."],
+["Heavy Blow",2,"Combat","Enemies are knocked back farther when hit."],
+["Steady Body",1,"Combat","You no longer recoil when striking with your nail."],
+["Fragile Strength",3,"Combat","Increases nail damage. Breaks when you die, and can be repaired."],
+["Fury of the Fallen",2,"Combat","At one mask of health, nail damage rises and you fire sword beams."],
+["Grubberfly's Elegy",3,"Combat","At full health your nail fires beams. Gets a boost with Joni's Blessing."],
+["Thorns of Agony",1,"Combat","Taking damage spawns thorns that hurt nearby foes."],
+["Sharp Shadow",2,"Combat","Your Shadow Dash damages enemies it passes through."],
+["Soul Catcher",2,"Soul","Gain extra Soul when you strike an enemy."],
+["Soul Eater",4,"Soul","Gain much more Soul when you strike an enemy."],
+["Shaman Stone",3,"Soul","Spells are more powerful."],
+["Spell Twister",2,"Soul","Spells cost less Soul to cast."],
+["Grubsong",1,"Soul","Gain Soul whenever you take damage."],
+["Flukenest",3,"Soul","Vengeful Spirit becomes a swarm of damaging flukes."],
+["Quick Focus",3,"Soul","Heal faster when focusing Soul."],
+["Deep Focus",4,"Soul","Focusing is slower, but each heal restores two masks."],
+["Shape of Unn",2,"Movement","Focus to turn into a slug that moves while healing."],
+["Dashmaster",2,"Movement","Dash more often, and dash downward."],
+["Sprintmaster",1,"Movement","Run faster. Stacks with Dashmaster."],
+["Stalwart Shell",2,"Survival","Longer invulnerability after being hurt, but more recoil."],
+["Baldur Shell",2,"Survival","Block damage while focusing. The shell can break."],
+["Spore Shroom",1,"Survival","Hold focus to release a damaging spore cloud."],
+["Defender's Crest",1,"Survival","Leaves a toxic dung cloud as you move."],
+["Hiveblood",4,"Survival","Slowly regenerates lost health after a while."],
+["Fragile Heart",2,"Survival","Adds two masks. Breaks when you die, and can be repaired."],
+["Lifeblood Heart",2,"Survival","Grants bonus Lifeblood masks while you rest on a bench."],
+["Lifeblood Core",3,"Survival","Grants even more Lifeblood masks while you rest."],
+["Joni's Blessing",4,"Survival","Raises max health but all masks become Lifeblood and cannot be healed."],
+["Glowing Womb",2,"Companion","Spawns Hatchlings that attack nearby enemies, using Soul."],
+["Weaversong",2,"Companion","Summons three Weaverlings that fight for you."],
+["Dreamshield",3,"Companion","A shield orbits you, blocking projectiles and damaging foes."],
+["Grimmchild",2,"Companion","A fiery companion that shoots at enemies. Can be upgraded."],
+["Carefree Melody",3,"Companion","The upgraded form of a companion that sometimes blocks hits."],
+["Kingsoul",5,"Special","Two halves joined. Slowly refills Soul while you rest."],
+["Void Heart",0,"Special","Needs no notches. Alters your relationship with Shades and other beings."]
+];
+const H="M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z";
+const I={
+"Wayward Compass":"M12 3a9 9 0 100 18 9 9 0 000-18zM15 9l-2 4-4 2 2-4z",
+"Gathering Swarm":"M6 8h.01M12 5h.01M17 9h.01M9 14h.01M15 15h.01M12 19h.01M6 18h.01M19 15h.01",
+"Fragile Greed":"M12 3a9 9 0 100 18 9 9 0 000-18zM13 7l-3 5 3 1-2 4",
+"Dream Wielder":"M16 4a8 8 0 100 16 8 8 0 01-6-8 8 8 0 016-8z",
+"Nailmaster's Glory":"M12 2l2 14h-4zM8 16h8M12 16v6",
+"Longnail":"M12 2v18M10 20h4M9 5l3-3 3 3",
+"Mark of Pride":"M12 3v17M5 8l7 4 7-4M8 20h8",
+"Quick Slash":"M5 19L19 5M9 19L19 9M5 15L15 5",
+"Heavy Blow":"M3 12h10M10 7l5 5-5 5M18 6v12",
+"Steady Body":"M6 6h12v12H6zM9 9h6v6H9z",
+"Fragile Strength":"M12 3v12M8 15h8M12 15v6M12 6l-2 3 2 2",
+"Fury of the Fallen":"M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z",
+"Grubberfly's Elegy":"M12 12c-3-5-8-5-9-2 1 3 5 4 9 2zM12 12c3-5 8-5 9-2-1 3-5 4-9 2zM12 12v8",
+"Thorns of Agony":"M4 20L12 4l8 16M8 14l-4-1M16 14l4-1",
+"Sharp Shadow":"M3 12h8M3 8h5M3 16h5M13 6l7 6-7 6z",
+"Soul Catcher":"M6 8h12l-1 8a5 5 0 01-10 0zM12 3v5",
+"Soul Eater":"M5 9a7 7 0 0114 0v3a7 7 0 01-14 0zM8 14l2-2 2 2 2-2 2 2",
+"Shaman Stone":"M12 2l8 7-3 12H7L4 9zM12 8v8",
+"Spell Twister":"M12 12a1.5 1.5 0 013 0 3.5 3.5 0 01-7 0 5.5 5.5 0 0111 0 7.5 7.5 0 01-15 0",
+"Grubsong":"M9 18V5l10-2v13M9 18a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zM19 16a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z",
+"Flukenest":"M4 14c3-6 5 6 8 0s5 6 8 0M4 8c3-6 5 6 8 0s5 6 8 0",
+"Quick Focus":"M7 3h10M7 21h10M8 3c0 6 8 6 8 18M16 3c0 6-8 6-8 18",
+"Deep Focus":"M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a5 5 0 100 10 5 5 0 000-10zM12 12h.01",
+"Shape of Unn":"M3 16c0-5 5-8 10-6 3 1 3 5 8 5M3 16h18M17 9l2-3",
+"Dashmaster":"M3 7l5 5-5 5M10 7l5 5-5 5M17 7l4 5-4 5",
+"Sprintmaster":"M13 2L5 14h6l-1 8 8-12h-6z",
+"Stalwart Shell":"M12 3l7 3v6c0 5-4 8-7 9-3-1-7-4-7-9V6z",
+"Baldur Shell":"M4 18c0-8 6-14 14-14 2 6-2 14-14 14zM8 16c2-4 4-6 8-8",
+"Spore Shroom":"M4 12a8 8 0 0116 0zM10 12v8h4v-8M8 8h.01M15 7h.01",
+"Defender's Crest":"M4 18l-1-10 5 4 4-7 4 7 5-4-1 10zM4 21h16",
+"Hiveblood":"M12 3l7 4v8l-7 4-7-4V7zM12 8l3 2v3l-3 2-3-2v-3z",
+"Fragile Heart":H+"M12 8l-1 3 2 2-1 3",
+"Lifeblood Heart":H,
+"Lifeblood Core":H+"M12 15s-3-2-3-4a1.7 1.7 0 013-.5 1.7 1.7 0 013 .5c0 2-3 4-3 4z",
+"Joni's Blessing":H+"M12 8v6M9 11h6",
+"Glowing Womb":"M12 3c4 0 7 5 7 10a7 7 0 01-14 0c0-5 3-10 7-10zM10 12h.01M14 14h.01",
+"Weaversong":"M12 3v18M3 12h18M5.5 5.5l13 13M18.5 5.5l-13 13M12 7l5 5-5 5-5-5z",
+"Dreamshield":"M12 3a9 9 0 100 18 9 9 0 000-18zM12 9v6M9 12h6",
+"Grimmchild":"M12 3c1 3 5 5 5 9a5 5 0 01-10 0c0-2 1-3 2-5 1 1 1 2 2 2 0-2 0-4 1-6zM10 13h.01M14 13h.01",
+"Carefree Melody":"M8 17V6l10-2v11M8 17a2 2 0 11-4 0 2 2 0 014 0zM18 15a2 2 0 11-4 0 2 2 0 014 0z",
+"Kingsoul":"M3 18V8l5 4 4-7 4 7 5-4v10zM12 5v13",
+"Void Heart":H+"M9 10h.01M15 10h.01M9 13c2 2 4 2 6 0"
+};
+const cats=["All","Equipped",...new Set(C.map(c=>c[2]))];
+let cat="All",term="",sel=new Set();
+const $=id=>document.getElementById(id);
+const mx=$("max");for(let i=3;i<=11;i++)mx.add(new Option(i,i));mx.value=5;
+$("cats").style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+function cats_(){const b=$("cats");b.innerHTML="";cats.forEach(k=>{const e=document.createElement("button");e.className="chip";e.textContent=k;e.setAttribute("aria-pressed",k===cat);e.onclick=()=>{cat=k;cats_();list()};b.appendChild(e)})}
+function dots(n){return n?`<span class="notches" aria-label="${n} notches">${'<i class="n"></i>'.repeat(n)}</span>`:`<span class="notches zero">0 notches</span>`}
+function list(){const L=$("list");L.innerHTML="";
+C.filter(c=>(cat==="All"||c[2]===cat||(cat==="Equipped"&&sel.has(c[0])))&&(c[0]+c[3]).toLowerCase().includes(term)).forEach(c=>{
+const b=document.createElement("button");b.className="charm";b.dataset.cat=c[2];b.setAttribute("aria-pressed",sel.has(c[0]));
+b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[c[0]]||''}"/></svg><b>${c[0]}</b>${dots(c[1])}<span>${c[3]}</span><em class="act">${sel.has(c[0])?"✓ Equipped. Tap to remove":"+ Tap to equip"}</em>`;
+b.onclick=()=>{sel.has(c[0])?sel.delete(c[0]):sel.add(c[0]);list();plan()};L.appendChild(b)});
+if(!L.children.length)L.innerHTML='<p style="color:var(--mute)">No charms match. Clear the search or pick another category.</p>'}
+function plan(){const m=+mx.value,eq=C.filter(c=>sel.has(c[0])),u=eq.reduce((a,c)=>a+c[1],0);
+$("meter").textContent=`${u} / ${m} notches`;
+$("slots").innerHTML=Array.from({length:Math.max(m,u)},(_,i)=>`<span class="s ${i<u?(i>=m?'o':'f'):''}"></span>`).join("");
+$("alert").textContent=u>m?"Overcharmed: you will take double damage. Remove a charm or find more notches.":"";
+$("eq").innerHTML=eq.length?eq.map(c=>`<li><span>${c[0]} (${c[1]})</span><button class="rm" data-n="${c[0]}" aria-label="Remove ${c[0]}">✕</button></li>`).join(""):'<li style="color:var(--mute);border:0">No charms equipped. Select some from the list.</li>'}
+$("q").oninput=e=>{term=e.target.value.toLowerCase();list()};
+mx.onchange=plan;$("reset").onclick=()=>{sel.clear();list();plan()};
+$("eq").onclick=e=>{const n=e.target.dataset.n;if(n){sel.delete(n);list();plan()}};
+cats_();list();plan();
+</script>
+</body>
+</html>
